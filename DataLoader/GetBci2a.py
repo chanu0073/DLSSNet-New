@@ -185,6 +185,45 @@ def getAllDataloader_toT_E(subject, ratio, data_path, bs):
 
     return trainloader, validloader
 
+def getAllDataloader_paper(subject, data_path, bs):
+    train = io.loadmat(os.path.join(data_path, 'BCIC_S' + f'{subject:02d}' + '_T.mat'))
+    test = io.loadmat(os.path.join(data_path, 'BCIC_S' + f'{subject:02d}' + '_E.mat'))
+    x_train = torch.Tensor(train['x_train'])
+    y_train = torch.Tensor(train['y_train']).view(-1)
+    x_test = torch.Tensor(test['x_test'])
+    y_test = torch.Tensor(test['y_test']).view(-1)
+
+    dev = torch.device('cpu')
+
+    x_train = x_train[:, :, 124:562].to(dev)
+    y_train = y_train.long().to(dev)
+    x_test = x_test[:, :, 124:562].to(dev)
+    y_test = y_test.long().to(dev)
+    print(x_train.shape)
+    print(y_train.shape)
+    print(x_test.shape)
+    print(y_test.shape)
+
+    train_dataset = Data.TensorDataset(x_train, y_train)
+    test_dataset = Data.TensorDataset(x_test, y_test)
+
+    trainloader = Data.DataLoader(
+        dataset=train_dataset,
+        batch_size=bs,
+        shuffle=True,
+        num_workers=0,
+        pin_memory=True
+    )
+    testloader = Data.DataLoader(
+        dataset=test_dataset,
+        batch_size=2,
+        shuffle=False,
+        num_workers=0,
+        pin_memory=True
+    )
+
+    return trainloader, testloader
+
 def getDeep(data_path, ratio, bs):
     x = np.load(os.path.join(data_path, 'data.npy'))
     y = np.load(os.path.join(data_path, '4classes_label.npy'))

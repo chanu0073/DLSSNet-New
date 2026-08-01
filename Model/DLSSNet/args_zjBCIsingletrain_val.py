@@ -30,7 +30,7 @@ class data_config:
     # classhead_dim = 512
     statenum = 23
     num_class = 4
-    data_path = '/home/wangkaixuan/Code/data/BCICIV_2a_mat/'
+    data_path = '/home/chanu/Files/projects/NITT/EEG-New/DLSSNet/data/BCICIV_2a_mat/'
     dec_loss_alpha = 1
     reg_factor = 1
 

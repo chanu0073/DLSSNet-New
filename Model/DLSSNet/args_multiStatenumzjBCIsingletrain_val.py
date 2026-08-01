@@ -29,9 +29,9 @@ class data_config:
     dropout = 0.5
     transformerparwiseforward_dimrat = 1
     # classhead_dim = 512
-    statenum = np.arange(23, 24)
+    statenum = np.array([23, 32, 48, 64])
     num_class = 4
-    data_path = '/home/wangkaixuan/Code/data/BCICIV_2a_mat/'
+    data_path = './data/BCICIV_2a_mat/'
     dec_loss_alpha = 1
     reg_factor = 1
 
@@ -47,7 +47,7 @@ class data_config:
     
     Time = datetime.now()
     formatedtime = 'ON'+Time.strftime("%Y-%m-%d")+'At'+Time.strftime("%H-%M-%S")
-    savepath = '/disks/HDD2/wangkaixuan/ExperimentResult/'+Experiment_name
+    savepath = './results/'+Experiment_name
     Result_PATH = os.path.join(savepath, dataset, model_name,formatedtime)
     MODEL_PATH = os.path.join(Result_PATH, 'ckpl')
     LOG_Dir = os.path.join(Result_PATH, 'Log')
@@ -58,7 +58,7 @@ class data_config:
     '''***********- Hyper Arguments-*************'''
     
     # autoaug = 0  # Auto enhancement set to 1
-    gpus=[1] #[1,2,3]
+    gpus=[0] #[1,2,3]
     #WORKERS = 1
     tensorboard= True
     epochs = 3000
@@ -77,8 +77,8 @@ class data_config:
     #weight_decay:通常1e-4——1e-5，值越大表示正则化越强。数据集大、复杂，模型简单，调小；数据集小模型越复杂，调大。
     # scheduler ="torch.optim.lr_scheduler.MultiStepLR"
     # scheduler_parm ={'milestones':[50, 150, 450, 900], 'gamma':0.5}
-    scheduler ="torch.optim.lr_scheduler.MultiStepLR"
-    scheduler_parm ={'milestones':[epochs], 'gamma':0.5}
+    scheduler = "torch.optim.lr_scheduler.StepLR"
+    scheduler_parm = {'step_size': 100000, 'gamma': 1.0}
     # # scheduler = "torch.optim.lr_scheduler.CosineAnnealingLR"
     # scheduler_parm = {'T_max': 200, 'eta_min': 1e-4}
     # scheduler = "torch.optim.lr_scheduler.StepLR"
